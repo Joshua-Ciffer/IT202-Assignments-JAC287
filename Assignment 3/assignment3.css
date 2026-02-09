@@ -1,0 +1,16 @@
+/* Joshua Ciffer Assignment 3 IT202 */
+.film-name {
+    background-color: green;
+}
+
+.film-year {
+    background-color: #27BEF5;
+}
+
+.lead-actress {
+    background-color: rgb(255, 255, 0);
+}
+
+.lead-actor {
+    background-color: violet;
+}
