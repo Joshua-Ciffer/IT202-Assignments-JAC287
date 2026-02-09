@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Joshua Ciffer Assignment 4 IT202 -->
+<head>
+    <title>Assignment 4</title>
+    <script>
+        function checkUCID() {
+            let ucid = document.getElementById("ucid").value;
+            let regex = /^[A-Za-z]+[0-9]{0,3}$/;
+            let ucidList = ["jac287", "mauradeek", "john123", "jane12"];
+            if (!regex.test(ucid)) {
+                alert("UCID DOES NOT CONFORM TO VALID FORMAT! RE-ENTER");
+                return false;
+            }
+            if (ucidList.includes(ucid)) {
+                alert("VALID UCID FORMAT AND UCID FOUND!");
+            } else {
+                alert("VALID UCID FORMAT BUT INVALID UCID!");
+            }
+            return false;
+        }
+    </script>
+</head>
+<body>
+	<p><strong>Enter your UCID:</strong>
+		<form onsubmit="return checkUCID();">
+			<input
+				type="text"
+				id="ucid"
+				name="ucid"
+				placeholder="Enter UCID"
+				title="A UCID is a sequence of letters followed by zero to three digits."
+			>
+			<input type="submit" value="Submit">
+		</form>
+	</p>
+</body>
+</html>
