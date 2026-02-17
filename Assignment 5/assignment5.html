@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--- Joshua Ciffer Assignment 5 IT202 -->
+<html>
+<head>
+    <title>Assignment 5</title>
+		 <script>
+	   document.addEventListener("DOMContentLoaded", function() {
+            var password = document.getElementById("password");
+            password.type = "password";
+            password.style.backgroundColor = "green";
+            password.focus();
+        });
+        function passwordVisibility() {
+            var password = document.getElementById("password");
+            if (password.type === "password") {
+                password.type = "text";
+                password.style.backgroundColor = "red";
+            } else {
+                password.type = "password";
+                password.style.backgroundColor = "green";
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Click on the password to show or hide the password:</h2>
+    Password: <input type="password" id="password" 
+	onclick="passwordVisibility()" placeholder="Enter password">
+</body>
+</html>
