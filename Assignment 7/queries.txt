@@ -1,0 +1,24 @@
+1. SELECT all records
+SELECT * FROM assignment1;
+
+2. SELECT records based on a specific column
+SELECT * FROM assignment1
+WHERE LastName = 'Doe';
+
+3. SELECT certain columns based on a condition with an alias
+SELECT FirstName AS 'First Name', LastName AS 'Last Name'
+FROM assignment1
+WHERE FirstName = 'Josh';
+
+4. INSERT a new record
+INSERT INTO assignment1 (Address, Employer, FirstName, LastName, SSN)
+VALUES ('Test address', 'Test employer', 'Test fName', 'Test lName', 123456789);
+
+5. UPDATE a record
+UPDATE assignment1
+SET lastName = 'new lName'
+WHERE SSN = 934927581;
+
+6. DELETE a record
+DELETE FROM assignment1
+WHERE LastName = 'Soprano';
