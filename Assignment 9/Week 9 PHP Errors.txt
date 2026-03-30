@@ -1,0 +1,59 @@
+Joshua Ciffer
+Week 9 PHP Errors Exercise
+
+**********************************************************************
+This exercise is to help you to find and fix common PHP coding errors.
+Please look over the code, find the errors and submit your solutions in a file under the
+assignment.
+Please make sure you indicate the line of code with the issue and how it can be
+resolved.
+You can assume that the connection variable is called $con
+<php
+require(connect.php)
+/ This code has 10 errors. Find and fix them.
+$name = $_POST['name'];
+if (isset ($Name)
+{
+$sql = "SELECT * FROM ‘Client Table’ WHERE Name='$name' ";
+$result = mysqli_query($con, $sql)
+$rows = mysql_num_rows($result);
+if($rows = 1)
+{
+echo name;
+}
+?>
+***********************************************************************
+
+List of errors with the code shown in the problem:
+
+Error #1: In line 1 of the original code, there is no question mark in the
+php tag. It should bve <?php
+Error #2: Line 2 has a missing semicolon at the end, and misssing quotes for the file name. It should be require('connect.php');
+Error #3: Line 3 is missing a / to make a comment. It should be // This code ...
+Error #4: line 5 has a uppercase N for a variable name that causes a mismatch.
+Should be if (isset ($name))
+Error #5: Line 5 is missing a closing ) should be if (isset($name))
+Error #6: Line 7 needs to use backtics for table name.
+$sql = "SELECT * FROM `Client Table` WHERE Name='$name'";
+Error #7: Line 8 has a missing semicolon.
+$result = mysqli_query($con, $sql);
+Error #8: Line 9 should use sqli functions.
+$rows = mysqli_num_rows($result);
+Error #9: Line 10 is missing an =.
+if($rows == 1)
+Error #10: Line 12 is missing a $.
+echo $name;
+
+Corrected code:
+<?php
+require('connect.php'); 
+$name = $_POST['name'];
+if (isset($name)) {
+    $sql = "SELECT * FROM `Client Table` WHERE Name='$name'";
+    $result = mysqli_query($con, $sql);
+    $rows = mysqli_num_rows($result);
+    if ($rows == 1) {
+        echo $name;
+    }
+}
+?>
