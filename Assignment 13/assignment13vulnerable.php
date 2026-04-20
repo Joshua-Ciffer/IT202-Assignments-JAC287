@@ -35,7 +35,7 @@ $result = $conn->query($sql);
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Vulnerable Student Info</title>
+    <title>Vulnerable</title>
 </head>
 <body>
 	<h2>Student Info (Vulnerable)</h2>

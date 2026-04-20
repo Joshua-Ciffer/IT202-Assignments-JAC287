@@ -36,7 +36,7 @@ $stmt = $conn->prepare("
 ");
 $stmt->bind_param("s", $name);
 $stmt->execute();
-$result = $stmt->get_result();
+$stmt->bind_result($id, $name, $major);
 ?>
 <!DOCTYPE html>
 <html>
@@ -52,13 +52,13 @@ $result = $stmt->get_result();
 			<th>Major</th>
 		</tr>
 		<?php
-		while ($row = $result->fetch_assoc()) {
+		while ($stmt->fetch()) {
 			echo "<tr>
-					<td>{$row['ID']}</td>
-					<td>{$row['Name']}</td>
-					<td>{$row['Major']}</td>
-				  </tr>";
-		}
+            <td>{$id}</td>
+            <td>{$studentName}</td>
+            <td>{$major}</td>
+			</tr>";
+		}	
 		?>
 	</table>
 	<br>
