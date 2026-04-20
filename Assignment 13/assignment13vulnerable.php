@@ -17,6 +17,8 @@ if (!isset($_SESSION['name'])) {
         $result = $conn->query($sql);
         if ($result && $result->num_rows > 0) {
             $_SESSION['name'] = $name;
+			header("Location: assignment13vulnerable.php");
+            exit();
         } else {
             echo "<script>alert('Student not found');</script>";
         }

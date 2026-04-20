@@ -19,6 +19,8 @@ if (!isset($_SESSION['name'])) {
 		$stmt->store_result();
         if ($stmt->num_rows > 0) {
             $_SESSION['name'] = $name;
+			header("Location: assignment13secure.php");
+            exit();
         } else {
             echo "<script>alert('Student not found');</script>";
         }
