@@ -15,9 +15,9 @@ if (!isset($_SESSION['name'])) {
         $name = $_POST['name'];
         $stmt = $conn->prepare("SELECT * FROM Student WHERE Name = ?");
         $stmt->bind_param("s", $name);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        if ($result && $result->num_rows > 0) {
+		$stmt->execute();
+		$stmt->store_result();
+        if ($stmt->num_rows > 0) {
             $_SESSION['name'] = $name;
         } else {
             echo "<script>alert('Student not found');</script>";
@@ -58,7 +58,7 @@ $stmt->bind_result($id, $name, $major);
 		while ($stmt->fetch()) {
 			echo "<tr>
             <td>{$id}</td>
-            <td>{$studentName}</td>
+            <td>{$name}</td>
             <td>{$major}</td>
 			</tr>";
 		}	
